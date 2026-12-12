@@ -1,41 +1,38 @@
-## Cineville Douban Helper：欧洲艺术院线网站Cineville的豆瓣信息查询插件
+# Cineville Douban Helper
 
-对于在欧洲（德国、荷兰、比利时等）使用Cineville通行证的影迷，各地区官网排片表通常仅显示德语、荷兰语、法语以及瑞典语片名。这不仅导致影片辨识困难，在豆瓣或Letterboxd等平台查询评分与影评的检索复杂度也有所增加。为了解决这个问题，Chrome浏览器扩展程序Cineville Douban Helper通过嵌入Cineville网页的插件，自动抓取并匹配排片信息，呈现豆瓣评分、中英文片名及导演信息，提供一键跳转豆瓣/Letterboxd/IMDb页面功能，以优化选片体验。
+A Chrome extension that adds film ratings, metadata and quick links to Cineville showtime listings.
 
-1. 多维度信息同屏显示
-    
-    插件会自动在 Cineville 的电影列表下方生成数据标签。无需离开当前网页，即可直接查看豆瓣评分，官方中文译名与英文原名，上映年份及导演信息
-    
-2. IMDb 编号与快捷跳转
-    
-    在每部电影下方提供【豆瓣】【LB】【IMDb】三个快捷按键。插件在后台通过解析 IMDb 的 TT 编号（Title ID）进行跨库精准匹配。点击“豆瓣”按键，能够直接跳转至该电影的豆瓣专属详情页，而非低效的名称模糊搜索。匹配到 IMDb 编号后，IMDb 和 LB 按钮分别指向 IMDb 影片页与 Letterboxd 的 IMDb 编号入口。没有编号时按片名搜索。扩展仅在点击 LB 时打开 Letterboxd。
-    
-3. 高稳定性与动态页面兼容
-    
-    针对 Cineville 官网复杂的单页面应用（SPA）架构进行了深度优化。扩展根据指向本站影片详情页的链接识别片名，支持 Showtimes、Now playing 和 Coming soon。在页面内切换日期、城市或语言时，扩展会跟随条目更新。同一片名的并发查询共用一次请求。
-    
+## Before you book a ticket
 
-目前插件已全面适配并支持以下地区的 Cineville 官方排片页面：
+Suppose you're browsing this weekend's screenings on Cineville Germany and see a film listed under an unfamiliar German title. Look beside the film title for its Douban rating, alternate titles, year and director, when available. Click **豆瓣 (Douban)** to check the rating and read reviews, **LB (Letterboxd)** for viewer reviews and a synopsis, or **IMDb** for more details such as cast and runtime. The links open in a new tab, so your showtime listing stays open while you decide what to book.
 
-- 🇩🇪 德国 Cineville (`cineville.de`)
-- 🇳🇱 荷兰 Cineville (`cineville.nl`)
-- 🇧🇪 比利时 Cineville (`cinevillepass.be`)
-- 🇸🇪 瑞典 Cineville (`cinevillebio.se`)
+The extension links to the film's IMDb or Douban page when it finds the corresponding ID, and uses the IMDb title ID to look up the film on Letterboxd. If it can't find the relevant ID, it gives you a search link. For films with similar titles, check the year and director to confirm the match. The rating shown on the listing comes from Douban.
 
-安装方式
+## Supported sites
 
-- （推荐）通过 Chrome 应用商店安装
-    
-    
-- （备用）通过本地开发者模式安装
-    
-    https://github.com/XuanouYe/Cineville-Douban.git
-    
+- Cineville Germany (`cineville.de`)
+- Cineville Netherlands (`cineville.nl`)
+- Cineville Belgium (`cinevillepass.be`)
+- Cineville Sweden (`cinevillebio.se`)
+- Selected film listings on `18tickets.it` are also configured in the GitHub version.
 
-隐私声明
+On Cineville, look for the buttons on pages such as **Showtimes**, **Now playing** and **Coming soon**. The extension adds controls as film listings update when you switch dates, cities or languages.
 
-本插件为纯前端本地运行工具。所有数据检索均基于对 IMDb 及豆瓣公开页面/接口的实时请求，不包含任何追踪代码，绝不收集、不存储、不上传任何用户隐私数据或浏览记录，请放心使用。
+## Install
 
-问题反馈
+1. Install [Cineville Douban Helper from the Chrome Web Store](https://chromewebstore.google.com/detail/cineville-douban-helper/ifaahdeeaffoopdpgologaflgehhmlfo).
+2. Open or reload a supported listings page. The buttons appear next to film titles the extension recognizes.
 
-如果在特定页面遇到信息无法加载、匹配错误或有其他站点的适配需求，欢迎在评论区留言反馈。祝大家选片愉快。
+To try the GitHub version, download and unzip the repository or clone it:
+
+```sh
+git clone https://github.com/XuanouYe/Cineville-Douban.git
+```
+
+Open `chrome://extensions`, enable **Developer mode**, select **Load unpacked**, and choose the folder containing `manifest.json`.
+
+## Data and privacy
+
+The extension works in Chrome without an account. It sends film-title or film-ID queries to IMDb and Douban and caches matching film metadata in local Chrome storage. Letterboxd opens when you click **LB**.
+
+If a rating or film detail is missing, use the search buttons to look it up manually. For a wrong match or missing buttons, [open an issue](https://github.com/XuanouYe/Cineville-Douban/issues) with the listing URL, the film title and the expected match.
